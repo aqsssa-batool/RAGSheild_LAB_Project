@@ -1,0 +1,8 @@
+# Optional upgrades (heavier downloads). Install with: pip install -r requirements-extra.txt
+sentence-transformers>=3.0     # EMBED_BACKEND=sbert  and  RERANKER=cross-encoder
+faster-whisper>=1.0            # offline speech-to-text
+edge-tts>=6.1                  # free text-to-speech
+langchain-anthropic>=0.2       # LLM_PROVIDER=anthropic
+langchain-ollama>=0.2          # LLM_PROVIDER=ollama
+opentelemetry-sdk>=1.25        # OpenTelemetry spans / exporters
+reportlab>=4.0                 # only needed to run the PDF extraction test

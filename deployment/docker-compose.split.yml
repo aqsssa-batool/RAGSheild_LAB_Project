@@ -1,0 +1,23 @@
+# Two separate images/containers: backend (8006) + frontend (8053)
+# Run from repo root:  docker compose -f deployment/docker-compose.split.yml up --build
+services:
+  backend:
+    build: {context: .., dockerfile: deployment/Dockerfile.backend}
+    image: ragshield-backend
+    env_file: ../.env
+    ports: ["8006:8006"]
+    volumes: ["logs:/app/logs"]
+    restart: unless-stopped
+  frontend:
+    build: {context: .., dockerfile: deployment/Dockerfile.frontend}
+    image: ragshield-frontend
+    env_file: ../.env
+    environment:
+      API_URL: http://backend:8006     # overrides API_URL from .env (localhost won't work inside a container)
+    ports: ["8053:8053"]
+    volumes: ["logs:/app/logs"]
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  logs:

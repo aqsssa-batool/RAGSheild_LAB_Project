@@ -1,0 +1,19 @@
+# Frontend image (Streamlit). ui/app.py imports pipeline/* directly (in-process fallback),
+# so the pipeline libraries are needed here too; FastAPI/uvicorn are not.
+streamlit>=1.40
+pandas>=2.0
+plotly>=5.20
+pydantic>=2.6
+httpx>=0.27
+langchain>=0.3
+langchain-core>=0.3
+langchain-text-splitters>=0.3
+langchain-groq>=0.2
+langgraph>=0.2
+langsmith>=0.1
+pdfplumber>=0.11
+pypdf>=4.0
+pillow>=10.0
+groq>=0.11
+duckduckgo-search>=6.0
+python-dotenv>=1.0

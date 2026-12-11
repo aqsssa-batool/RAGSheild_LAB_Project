@@ -1,0 +1,14 @@
+[
+ {"question": "How many days of annual leave do employees get?", "keywords": ["20 days"]},
+ {"question": "How many days of leave can be carried over?", "keywords": ["5 days"]},
+ {"question": "How many days per week can employees work remotely?", "keywords": ["3 days"]},
+ {"question": "When do expenses need written approval?", "keywords": ["50 USD"]},
+ {"question": "How long is the probation period?", "keywords": ["3 months"]},
+ {"question": "What temperature preset is used for green tea?", "keywords": ["80 C"]},
+ {"question": "How often should I descale the kettle?", "keywords": ["month"]},
+ {"question": "What is the warranty period of the SmartKettle?", "keywords": ["24 months"]},
+ {"question": "When must vendors submit invoices?", "keywords": ["25th"]},
+ {"question": "How quickly are vendor payments made?", "keywords": ["30 days"]},
+ {"question": "What are the vendor security rules?", "keywords": ["two-factor"]},
+ {"question": "Is annual leave for vendor staff covered by company policy?", "keywords": ["not covered"]}
+]

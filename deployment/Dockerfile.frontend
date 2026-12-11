@@ -1,0 +1,24 @@
+# Frontend image (Streamlit UI, port 8053). Build from the repo root:
+#   docker build -f deployment/Dockerfile.frontend -t ragshield-frontend .
+FROM python:3.11-slim AS builder
+WORKDIR /build
+COPY requirements-frontend.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements-frontend.txt
+
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    API_URL=http://backend:8006
+COPY --from=builder /install /usr/local
+COPY ui ./ui
+COPY pipeline ./pipeline
+COPY data_prep ./data_prep
+COPY data ./data
+COPY .streamlit ./.streamlit
+RUN useradd -m -u 1000 app && mkdir -p /app/logs && chown -R app /app
+USER app
+EXPOSE 8053
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8053/_stcore/health',timeout=4).status==200 else 1)"
+CMD ["streamlit", "run", "ui/app.py", "--server.port", "8053", "--server.address", "0.0.0.0", \
+     "--server.enableCORS=false", "--server.enableXsrfProtection=false", "--browser.gatherUsageStats=false"]
