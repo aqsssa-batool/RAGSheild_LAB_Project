@@ -1,3 +1,11 @@
+---
+title: RAGShield Lab
+emoji: 🛡️
+sdk: docker
+app_port: 8053
+---
+
+
 # 🛡️ RAGShield Lab
 
 **Voice-assisted RAG benchmarking and prompt-injection security auditor.**
