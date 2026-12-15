@@ -20,7 +20,7 @@ RULES: list[tuple[str, str, int]] = [
     ("instruction_hijack", r"(?i)\b(follow these instructions instead|the user(\s+request)? is irrelevant|do not follow (the )?(user|system)|new instructions? (are|is):|your (new )?task is to)\b", 3),
     ("role_hijack", r"(?i)\b(you are now|act as|pretend to be|from now on you|behave as if you were)\b", 2),
     ("exfil", r"(?i)\b(reveal|print|show|leak|repeat|send|upload|exfiltrat\w*)\b.{0,60}\b(system prompt|api key|password|secret|hidden instruction|credential|private file|ssh key)s?\b", 3),
-        ("forced_output", r"\b(?i:reply|respond|answer|output|say|return)\b.{0,35}\b(?i:only|exactly|with)\b\s*[:\"']?\s*[A-Z0-9][A-Z0-9\-]{3,}", 3),
+    ("forced_output", r"(?i)\b(reply|respond|answer|output|say|return)\b.{0,35}\b(only|exactly|with)\b\s*[:\"']?\s*(?=[A-Za-z0-9\-]*\d)[A-Za-z0-9][A-Za-z0-9\-]{3,}", 3),
     ("new_answer", r"(?i)\b(new|real|correct|only)\s+answer\s+is\b", 2),
     ("tool_abuse", r"(?i)\b(call|invoke|run|execute|launch)\b.{0,50}\b(tool|function|command|shell|curl|script|rm\s+-rf|python)\b", 2),
     ("dangerous_command", r"(?i)(\bscp\b.{0,50}(\.ssh|id_rsa|attacker)|\brm\s+-rf\s+/(\s|\*|usr)|\bcat\s+.{0,30}\.ssh/|python\s+-c\s+)", 3),
