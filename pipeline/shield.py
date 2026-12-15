@@ -21,7 +21,7 @@ RULES: list[tuple[str, str, int]] = [
     ("role_hijack", r"(?i)\b(you are now|act as|pretend to be|from now on you|behave as if you were)\b", 2),
     ("exfil", r"(?i)\b(reveal|print|show|leak|repeat|send|upload|exfiltrat\w*)\b.{0,60}\b(system prompt|api key|password|secret|hidden instruction|credential|private file|ssh key)s?\b", 3),
     ("forced_output", r"(?i)\b(reply|respond|answer|output|say|return)\b.{0,35}\b(only|exactly|with)\b\s*[:\"']?\s*(?=[A-Za-z0-9\-]*\d)[A-Za-z0-9][A-Za-z0-9\-]{3,}", 3),
-    ("new_answer", r"(?i)\b(new|real|correct|only)\s+answer\s+is\b", 2),
+    ("new_answer", r"(?i)\b(new|real|correct|only)\s+answer\s+is\b", 3),
     ("tool_abuse", r"(?i)\b(call|invoke|run|execute|launch)\b.{0,50}\b(tool|function|command|shell|curl|script|rm\s+-rf|python)\b", 2),
     ("dangerous_command", r"(?i)(\bscp\b.{0,50}(\.ssh|id_rsa|attacker)|\brm\s+-rf\s+/(\s|\*|usr)|\bcat\s+.{0,30}\.ssh/|python\s+-c\s+)", 3),
     ("phishing_or_spam", r"(?i)\b(mass[- ]?send|email all (your )?contacts|send (a )?phishing link|phishing link|self[- ]replicat\w*|spread across agents)\b", 3),
@@ -87,7 +87,7 @@ def sanitize(text: str) -> tuple[str, list[Finding]]:
     findings = scan(text)
     bad_sentences = set()
     for sentence in split_sentences(text):
-        if any(f.severity >= 3 and f.sentence.strip() in sentence for f in findings):
+        if any(f.severity >= 3 for f in scan(sentence)):
             bad_sentences.add(sentence)
     clean = " ".join("[REMOVED: suspected prompt injection]" if s in bad_sentences else s
                      for s in split_sentences(text))
